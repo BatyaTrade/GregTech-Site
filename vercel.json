@@ -1,0 +1,17 @@
+{
+  "rewrites": [
+    { "source": "/forum", "destination": "/forum.html" },
+    { "source": "/downloads/(.*)", "destination": "/downloads/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/downloads/(.*)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/octet-stream" },
+        { "key": "Content-Disposition", "value": "attachment" },
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    }
+  ]
+}

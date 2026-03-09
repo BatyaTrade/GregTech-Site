@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форум — GregTech Odyssey</title>
+    <link rel="stylesheet" href="/css/forum.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="tb-logo">⛏️ <span class="tb-name">GREGTECH</span><span class="tb-sep">/</span><span class="tb-sub">Форум</span></a>
+            <div class="tb-right">
+                <a href="/" class="tb-link">Сайт</a>
+                <a href="https://discord.gg/3HKnGcpZ" target="_blank" class="tb-link">Discord</a>
+                <div id="auth-slot"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="shell">
+        <!-- ===== СПИСОК ===== -->
+        <section id="v-list" class="v">
+            <header class="list-head">
+                <div><h1 class="h1">Форум сообщества</h1><p class="sub">Обсуждения, гайды, баги, идеи</p></div>
+                <button id="btn-create" class="btn-accent" style="display:none">✏️ Новый пост</button>
+            </header>
+            <div class="tabs" id="tabs"></div>
+            <div id="pinned-area"></div>
+            <div id="posts-area"><p class="muted center p40">Подключение...</p></div>
+        </section>
+
+        <!-- ===== ПОСТ ===== -->
+        <section id="v-post" class="v" style="display:none">
+            <button class="btn-text" id="go-list">← К списку</button>
+            <article id="post-box"></article>
+            <div class="replies-wrap">
+                <h3 id="r-head">Ответы</h3>
+                <div id="r-list"></div>
+                <div id="r-form" style="display:none">
+                    <textarea id="r-input" class="ta" rows="3" placeholder="Ваш ответ..."></textarea>
+                    <button class="btn-accent btn-sm" id="btn-r-send">Отправить</button>
+                </div>
+                <p id="r-login" class="muted center p20" style="display:none"><a href="#" id="r-login-a" class="link-dc">Войдите через Discord</a> чтобы ответить</p>
+            </div>
+        </section>
+
+        <!-- ===== СОЗДАНИЕ ===== -->
+        <section id="v-new" class="v" style="display:none">
+            <button class="btn-text" id="go-list2">← Назад</button>
+            <h2 class="h1">Новый пост</h2>
+            <div class="form-wrap">
+                <label class="lbl">Категория</label>
+                <select id="n-cat" class="inp"></select>
+                <label class="lbl">Заголовок</label>
+                <input id="n-title" class="inp" maxlength="200" placeholder="Тема">
+                <label class="lbl">Содержание</label>
+                <textarea id="n-body" class="ta" rows="10" placeholder="Подробности..."></textarea>
+                <button class="btn-accent" id="btn-pub">Опубликовать</button>
+            </div>
+        </section>
+
+        <!-- ===== ПРОФИЛЬ ===== -->
+        <section id="v-profile" class="v" style="display:none">
+            <button class="btn-text" id="go-list3">← Назад</button>
+            <div id="profile-box"></div>
+        </section>
+
+        <!-- ===== АДМИНКА ===== -->
+        <section id="v-admin" class="v" style="display:none">
+            <button class="btn-text" id="go-list4">← Назад</button>
+            <h2 class="h1">🛡️ Панель управления</h2>
+            <div class="admin-tabs">
+                <button class="at active" data-at="users">Пользователи</button>
+                <button class="at" data-at="allposts">Все посты</button>
+            </div>
+            <div id="admin-content"></div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="/js/forum.js"></script>
+</body>
+</html>
